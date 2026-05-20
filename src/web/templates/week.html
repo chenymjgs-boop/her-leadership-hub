@@ -1,0 +1,120 @@
+{% extends "_layout.html" %}
+{% block title %}{{ week.title }} · 她力量研究 Hub{% endblock %}
+{% block body %}
+<header class="site-header on-paper">
+    <div class="container">
+        <div class="row">
+            <a class="brand" href="{{ root }}index.html">她力量研究 Hub</a>
+            <span class="nav-back"><a href="{{ root }}index.html">← 返回所有周报</a></span>
+        </div>
+    </div>
+</header>
+
+<div class="week-hero">
+    <div class="container-narrow">
+        <div class="breadcrumb">
+            <a href="{{ root }}index.html">所有周报</a> &nbsp;/&nbsp; {{ week.week_key }}
+        </div>
+        <h1>{{ week.title }}</h1>
+        <div class="meta-row">
+            <span><span class="num">{{ week.start_date }}</span> → <span class="num">{{ week.end_date }}</span></span>
+            <span>共 <span class="num">{{ week.item_count }}</span> 条研究</span>
+        </div>
+    </div>
+</div>
+
+<section class="container-narrow">
+    <article class="narrative">
+        {{ week.narrative_html | safe }}
+    </article>
+</section>
+
+{% if items %}
+<section class="items-section">
+    <div class="container-narrow">
+        <div class="section-head">
+            <p class="section-eyebrow">Featured Research · 本周纳入研究</p>
+            <h2 class="section-title">{{ items | length }} 篇研究</h2>
+        </div>
+
+        <div class="items">
+        {% for it in items %}
+            <article class="item v2-item">
+                <div class="item-header">
+                    <div class="item-title-block">
+                        <h3 class="item-title"><a href="{{ it.url }}" target="_blank" rel="noopener">{{ it.title }}</a></h3>
+                        {% if it.title_original %}
+                        <p class="item-title-en">{{ it.title_original }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="item-scores">
+                        <div class="overall-rel" title="综合相关性">⭐ <span class="num">{{ it.overall_relevance }}</span>/5</div>
+                    </div>
+                </div>
+
+                <div class="item-meta-row">
+                    {% for p in it.pillars %}
+                    <span class="badge pillar pillar-{{ p.key }}">{{ p.label }}</span>
+                    {% endfor %}
+                    {% if it.is_competitor %}
+                    <span class="badge competitor">🎯 竞品</span>
+                    {% endif %}
+                    {% if it.stance_label %}
+                    <span class="badge stance stance-{{ it.stance }}">{{ it.stance_label }}</span>
+                    {% endif %}
+                    <span class="meta-source">{{ it.source_name }}</span>
+                    <span class="meta-dot">·</span>
+                    <span class="meta-date num">{{ it.published_at_label }}</span>
+                    {% if it.evidence_type %}
+                    <span class="meta-dot">·</span>
+                    <span class="meta-evidence">{{ it.evidence_type }}</span>
+                    {% endif %}
+                </div>
+
+                {# Three-client relevance bar #}
+                <div class="client-rel-bar">
+                    <span class="rel-cell {% if it.relevance_mnc_china >= 4 %}strong{% elif it.relevance_mnc_china >= 2 %}mid{% else %}weak{% endif %}">
+                        在华跨国 <strong>{{ it.relevance_mnc_china }}</strong>/5
+                    </span>
+                    <span class="rel-cell {% if it.relevance_esg_listing >= 4 %}strong{% elif it.relevance_esg_listing >= 2 %}mid{% else %}weak{% endif %}">
+                        ESG/上市 <strong>{{ it.relevance_esg_listing }}</strong>/5
+                    </span>
+                    <span class="rel-cell {% if it.relevance_going_global >= 4 %}strong{% elif it.relevance_going_global >= 2 %}mid{% else %}weak{% endif %}">
+                        出海 <strong>{{ it.relevance_going_global }}</strong>/5
+                    </span>
+                </div>
+
+                {% if it.zh_summary %}<p class="item-summary">{{ it.zh_summary }}</p>{% endif %}
+
+                {# Three implications, only those marked relevant #}
+                {% for imp in it.implications %}
+                <div class="implication {{ imp.css }}">
+                    <div class="imp-head">
+                        <span class="imp-label">{{ imp.label }}</span>
+                        <span class="imp-score">相关 {{ imp.score }}/5</span>
+                    </div>
+                    <p class="imp-text">{{ imp.text }}</p>
+                </div>
+                {% endfor %}
+
+                {# Competitor intelligence — only when applicable #}
+                {% if it.competitor_intelligence %}
+                <div class="competitor-intel">
+                    <div class="ci-head">🎯 竞品情报</div>
+                    <p class="ci-text">{{ it.competitor_intelligence }}</p>
+                </div>
+                {% endif %}
+
+                {% if it.topics or it.industries %}
+                <div class="item-tags">
+                    {% for t in it.topics %}<span class="tag">{{ t }}</span>{% endfor %}
+                    {% for t in it.industries %}<span class="tag tag-industry">{{ t }}</span>{% endfor %}
+                </div>
+                {% endif %}
+            </article>
+        {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "_layout.html" %}
+{% block title %}她力量研究 Hub · 女性领导力 × 性别伙伴关系{% endblock %}
+{% block body %}
+<div class="hero">
+    <header class="site-header on-hero">
+        <div class="container">
+            <div class="row">
+                <a class="brand" href="index.html">她力量研究 Hub</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-inner">
+        <div class="container">
+            <p class="eyebrow">Her Leadership Research · 女性成长 × 领导力 × 性别伙伴关系</p>
+            <h1>她力量<br>每周更新 · 全球研究 · 中国视角</h1>
+            <p class="lead">
+                汇集来自 Catalyst、Lean In、HBR、UN Women、McKinsey Women in the Workplace、
+                Champions of Change 等全球来源的女性领导力研究，由 Claude 进行双语摘要、
+                本地化洞察与趋势综合，为中国企业的女性人才培养与性别伙伴关系实践提供前沿参考。
+            </p>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-value">{{ total_weeks }}</span>
+                    <span class="stat-label">Weekly Briefs</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">{{ total_items }}</span>
+                    <span class="stat-label">Research Items</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">{{ total_sources }}</span>
+                    <span class="stat-label">Sources</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <p class="section-eyebrow">Archive · 周报存档</p>
+            <h2 class="section-title">所有周报</h2>
+        </div>
+
+        {% if weeks %}
+        <ul class="week-list">
+        {% for w in weeks %}
+            <li>
+                <a class="week-card" href="weeks/{{ w.week_key }}.html">
+                    <div class="week-meta">{{ w.start_date }} → {{ w.end_date }} · {{ w.week_key }}</div>
+                    <h3>{{ w.title }}</h3>
+                    {% if w.preview %}<p class="week-summary">{{ w.preview }}</p>{% endif %}
+                    <div class="week-counts">
+                        <span><strong>{{ w.item_count }}</strong> 条研究</span>
+                        {% if w.top_topics %}
+                        <span>热点：{{ w.top_topics | join(' · ') }}</span>
+                        {% endif %}
+                    </div>
+                    {% if w.pillar_counts and (w.pillar_counts.research or w.pillar_counts.corporate or w.pillar_counts.policy or w.competitor_count) %}
+                    <div class="pillar-stats">
+                        {% if w.pillar_counts.research %}<span class="pstat research">学术 {{ w.pillar_counts.research }}</span>{% endif %}
+                        {% if w.pillar_counts.corporate %}<span class="pstat corporate">企业 {{ w.pillar_counts.corporate }}</span>{% endif %}
+                        {% if w.pillar_counts.policy %}<span class="pstat policy">政策 {{ w.pillar_counts.policy }}</span>{% endif %}
+                        {% if w.competitor_count %}<span class="pstat comp">🎯 竞品 {{ w.competitor_count }}</span>{% endif %}
+                    </div>
+                    {% endif %}
+                </a>
+            </li>
+        {% endfor %}
+        </ul>
+        {% else %}
+        <div class="empty-state">
+            <h3>暂无周报</h3>
+            <p>每周一上午自动生成。手动触发：<code>python main.py weekly</code></p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Her Leadership Research Hub">
+    <meta name="description" content="女性领导力 × 性别伙伴关系 · 全球研究持续追踪 · 中国视角本地化洞察">
+    <title>{% block title %}她力量研究 Hub{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ assets }}style.css">
+</head>
+<body>
+    {% block body %}{% endblock %}
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div>
+                    <span class="brand-mini">她力量研究 Hub</span>
+                    <span style="margin-left: 12px;">女性领导力 × 性别伙伴关系 · 自动汇总</span>
+                </div>
+                <div class="font-en">最后更新 · {{ generated_at }}</div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
